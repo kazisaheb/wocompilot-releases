@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.1.8] - 2026-12-27
+### Fixed
+- **Prevent Activation & Dashboard Critical Errors Across Hosting Setups:**
+  - Eliminated infinite recursion between `WCIPC_Incomplete_Orders::create_table()` and `maybe_migrate_legacy_table()` on stores with pre-existing `incomplete_orders` tables or older MySQL/MariaDB versions rejecting two `DATETIME DEFAULT CURRENT_TIMESTAMP` columns, added explicit missing-column `ALTER TABLE` upgrades, and replaced `'0000-00-00 00:00:00'` comparisons with strict `NO_ZERO_DATE`-safe SQL.
+  - Added early duplicate/legacy plugin detection in `wocompilot.php` (`WCIPC_VERSION` / `WCIPC_License`) to prevent fatal class redeclaration crashes if an older plugin folder is still active.
+  - Deferred `plugin-update-checker` (`v6.0`) startup to `plugins_loaded` inside a `\Throwable`-guarded block with `PHP >= 7.4`, `puc_is_slug_in_use-wocompilot`, and `Parsedown::instance()` compatibility checks.
+  - Fixed PHP 7.2 compatibility (`array_key_first()` in `WCIPC_Pixel`), missing `ext-mbstring` fallback (`mb_strlen()` in `WCIPC_Admin`), and PHP 8+ `count()` array checks.
+
 ## [8.1.7] - 2026-12-27
 ### Fixed
 - **Prevent Unwanted "Dhaka" / Store Base Address Injection:** Removed automatic store `base_state`, `base_city`, and `base_postcode` population from `WCIPC_Checkout_Customizer::ensure_customer_address_defaults()` and `WCIPC_Checkout_Customizer::sync_posted_checkout_address()`, cleared stale/base location fields when disabled (`billing_state`, `billing_city`, `billing_postcode`), and prevented store-base defaults from pre-filling uninitialized guest checkout fields (`filter_checkout_location_value()`).
