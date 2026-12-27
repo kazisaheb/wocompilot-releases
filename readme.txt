@@ -1,0 +1,175 @@
+=== WocomPilot ===
+Contributors: WocomPilot
+Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
+Requires at least: 6.0
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 8.1.5
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+High-converting one-page WooCommerce instant checkout with unlimited offer funnels, upsells, single-product direct checkout, COD bot protection, and Elementor integration.
+
+== Description ==
+
+WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and offer funnel studio:
+
+* **Unlimited Offer Funnels:** Create separate product offers with custom package badges, vertical or horizontal cards, custom product image sizes, and dedicated Elementor landing pages.
+* **Optional Checkout Upsells:** Let shoppers add extra products between Billing Details and Order Summary with instant single-request cart & total updates.
+* **Single Product Direct Checkout:** Turn every WooCommerce product page into an instant direct checkout page with rearrangeable billing fields, Size/Color selectors, and mobile-responsive Thank You pages.
+* **COD Bot & Order Abuse Protection:** Built-in honeypot, minimum submission timer, per-IP and per-phone rate limiting, duplicate-order guard, blocklists, and `wcipc_verify_captcha` hook.
+* **Complete JSON Funnel Export/Import:** Move entire funnels (products, images, Elementor landing page & Thank You page) across domains.
+* **Meta Pixel Standard Events:** Zero-duplicate `ViewContent`, `InitiateCheckout`, `AddToCart`, `AddPaymentInfo`, and `Purchase` events with PixelYourSite, Facebook for WooCommerce, and WP Consent API compatibility.
+
+== Installation ==
+
+1. Upload `wocompilot.zip` via **Plugins -> Add New -> Upload Plugin**.
+2. Activate WocomPilot (requires WooCommerce 7.0+ and PHP 7.4+).
+3. Open **WocomPilot** in the WordPress admin sidebar to activate your license and create your first Offer Funnel.
+
+== External Services ==
+
+WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
+
+== Changelog ==
+
+= 8.1.5 =
+* WordPress.org Compliance: Standardized plugin slug & text domain to `wocompilot` across all PHP files, created `/languages` directory, and updated `Tested up to: 7.2`.
+* WordPress.org Compliance: Removed custom third-party plugin updater (`class-wcipc-updater.php`) so WordPress.org handles plugin updates natively.
+* Coding Standards & Security: Added all missing `translators:` comments, ordered multi-placeholder strings, escaped all remaining output/exception values, replaced direct `unlink()`/`rename()` calls with `wp_delete_file()`/`WP_Filesystem::move()`, eliminated raw `<link rel="stylesheet">` echo in favor of `wp_enqueue_style()`, and hardened HPOS `$wpdb->prefix` table references.
+
+= 8.1.4 =
+* UX Enhancement: Automatically hides the Shipment selection row in Order Review whenever all available shipping options cost 0 (such as products with a 0-cost Free Shipping shipping class or free-shipping-only packages), while keeping WooCommerce's shipping inputs intact for clean order processing.
+* Smart Mixed-Cart Detection: Automatically keeps or reveals the Shipment selection row immediately whenever the customer selects a paid-shipping product or combines free-shipping and paid-shipping products (e.g., via Upsells) so shipping charges remain selectable.
+
+= 8.1.3 =
+* UI Upgrade: Transformed Header & Footer Scripts / CSS injector fields into a full professional dark IDE code editor (VS Code One Dark Pro syntax palette, deep slate canvas, orange cursor & active-line highlight, full-height line-number gutter, custom dark scrollbars).
+* UX: Added integrated dark IDE chrome bar with `+ <style>`, `+ <script>`, `+ <meta>`, `+ <noscript>` quick-insert pills, live `Wrap` toggle, 1-click `Copy`, `Expand` fullscreen mode (`Esc` to exit), modal-confirmed `Clear`, and a live VS Code-style status bar (`Ln/Col`, line count, KB meter).
+* Fix: Fixed CodeMirror height/scrollbar clipping so the dark gutter and canvas fill the editor cleanly with zero blank gaps.
+
+= 8.1.2 =
+* UI Polish: Moved the Offer Funnels count badge from the top-level `WocomPilot` sidebar menu item onto the `Offer Funnels` submenu item with a matching orange pill badge.
+* UI Polish: Promoted the `Edit Funnel` button out of the 3-dot row dropdown into a prominent, interactive inline button positioned right after the Shortcode copy box beside the 3-dot menu.
+
+= 8.1.1 =
+* UI Fix: Moved `License Active` and `Support` buttons into a sleek 3-dot topbar dropdown menu with live license status indicator dot so all 7 topbar menu tabs (including `Protection`) remain fully visible without overlapping or clipping.
+* UX: Extended the `Unsaved Changes` warning modal, browser unload guard, and topbar `Unsaved` indicator pill across ALL WocomPilot panels (Offer Funnels, Product Checkout, Catalog & Shop, Incomplete Orders Settings, Pixel Setup, Header & Footer Scripts/CSS including CodeMirror, and Protection).
+* Meta: Updated Plugin URI, Author URI, and Updater homepage/author links to `https://WocomPilot.netlify.app/`.
+
+= 8.1.0 =
+* Feature: Added Custom Header & Footer Script / CSS Injection Studio (`WocomPilot -> Header & Footer`) to inject custom `<script>`, `<style>`, `<link>`, `<meta>`, or bare CSS/JS directly into site `<head>` (`wp_head`) and footer (`wp_footer`).
+* Security: Strictly restricted Header & Footer script editing to Administrators with `unfiltered_html` capability, added nonce validation, 100 KB per-field bounds, and automatic exclusion from `wp-admin`, AJAX, REST, Cron, and Elementor editor/preview.
+* UX & Performance: Integrated conditional WordPress CodeMirror syntax highlighting, 1-click tag insertion helpers (`+ <style>`, `+ <script>`, `+ <meta>`, `+ <noscript>`), sitewide/checkout/funnel scope controls, and non-autoloaded option storage (`wcipc_custom_scripts_settings`).
+
+= 8.0.1 =
+* Security: Hardened client IP resolution against spoofed CF-Connecting-IP / X-Forwarded-For headers using Cloudflare CIDR & trusted-proxy verification.
+* Security: Enforced anti-bot submit timer tokens on WocomPilot checkouts, guarded wildcard IP blocklists against `*` self-lockout, and restricted `wcipc_is_dev_site` filter to local/development environments.
+* Security: Added per-IP rate limiting, same-host URL validation, and array caps to public Meta CAPI, TikTok EAPI, and Incomplete Orders AJAX endpoints; moved Meta CAPI access token out of URL query string into request body with explicit `sslverify => true`.
+* Security: Neutralized CSV formula injection (DDE) in Incomplete Orders CSV export, hardened Elementor `<style>` placeholder sanitization against XSS, and switched variation price DOM updates to inert document parsing.
+* Bugfix: Fixed malformed 6-argument `get_option()` call in `uninstall.php`, protected shared `incomplete_orders` table from unintended drop, fixed double-escaped Store API error entities, upgraded PHP 8+ Sodium catches to `\Throwable`, and cleaned orphaned page meta when reassigning offer/Thank You pages.
+* Performance: Eliminated full-table phone scans & `SHOW TABLES`/`SHOW COLUMNS` queries on every `wp-admin` page load via cached indexed `COUNT(*)` and schema-version flags; added `session_token` DB index; stopped product/post saves from invalidating nav exclusion cache; bounded admin page queries; removed duplicate `calculate_totals()` on Catalog Buy Now redirects; chunked bulk DB deletes.
+
+= 8.0.0 =
+* Major Rebrand (**WocomPilot Pro**): Rebranded WocomPilot to **WocomPilot** with a bespoke calligraphic **"W"** Deep Orange SVG logo (`logo.svg` & `menu-icon.svg`), preserving 100% backward compatibility with all existing offers, Elementor pages, shortcodes, JSON imports, and domain licenses.
+* Feature (**Pixel Setup — Complete Meta Pro + TikTok Pro**): Upgraded Meta Pixel panel to **Pixel Setup** (Global & Per-Funnel Tab 7) with complete **TikTok Pixel (`ttq.instance`) + TikTok Events API v1.3** alongside **Meta Pixel + Graph API v27.0 CAPI**, automatic 30-day `ttclid` & `_ttp` cookie capture, E.164 SHA-256 Advanced Matching, Catalog Content ID selector (Product ID vs SKU), granular per-event toggles, optional legacy `CompletePayment`, 1-click live Server Test Event buttons, and independent strict Funnel-First priority.
+* Fix (**Incomplete Orders Unique Data Only + CRM Sync**): Enforced strict global phone deduplication across `{$wpdb->prefix}incomplete_orders` (never creating duplicate rows when the same phone/data already exists), added 1-click **Remove Duplicates** cleanup & live CRM Sync status indicator for `dizara-order-sync-api` (`/wp-json/dizara/v1/incomplete-orders`).
+* Performance (**Blazing-Fast Product Switching & Checkout Placement**): Replaced 150-order PHP hydration in Fraud Shield cooldowns with single-query indexed direct SQL (HPOS + Legacy, `< 2ms`), added a lightweight `?wc-ajax=update_order_review` fast-path bootstrap, removed artificial frontend swap delay, suppressed intermediate cart recalculations during swaps, and memoized post-order incomplete cleanup to run strictly once.
+
+= 7.17.0 =
+* Fix (CRM Incomplete Orders Sync & Bullet-Proof Auto-Remove): Unified Incomplete Orders storage directly onto `{$wpdb->prefix}incomplete_orders` (matching Dizara Order Sync API / SafeCommerce CRM `GET /wp-json/dizara/v1/incomplete-orders`), added automatic one-time migration from `wcipc_incomplete_orders`, aligned `created_at` to UTC/GMT and refreshed `created_at` on partial lead updates so CRM polling captures every complete lead (name + phone + address), and hardened **Auto-Remove When Order Completes** with session-token + phone matching across all checkout hooks, XHR abort on Place Order, and a 10-minute post-order lock preventing late `sendBeacon` ghost rows.
+* Feature (Global Meta Pixel & CAPI Studio + Strict Funnel-First Override): Added a dedicated **WocomPilot → Meta Pixel** panel (in both top menubar and sidebar submenu with a Meta Blue icon) for sitewide **Global Meta Pixel ID**, **Graph API v27.0 Conversion API Token**, and **Test Event Code**, strictly enforcing Funnel-Based Pixel priority so Global Pixel ONLY fires when a funnel's dedicated pixel is disabled or empty.
+
+= 7.16.1 =
+* Critical Pixel Engine Fix: Removed the `Object.defineProperty(window, 'fbq')` proxy that interrupted Meta's `fbevents.js` initialization before `.queue`/`.version`/`.loaded` were assigned, replacing it with a 100% non-invasive Performance Resource Timing (`facebook.com/tr/`) + `fbq.queue` + `pysOptions` + inline-script deduplicator.
+* Full-Funnel Meta Pixel Standard Events Coverage: Completed end-to-end standard event firing (`PageView`, `ViewContent`, `AddToCart`, `InitiateCheckout`, `AddPaymentInfo`, `Purchase`) across **Offer Funnels**, **Single Product Page Checkout** (with live variation & quantity tracking), and **Catalog & Shop** (firing `AddToCart` on "Order Now" clicks + supporting both single-item and multi-item Direct Checkout carts), plus E.164 Bangladesh country-code phone hashing (`8801...`) + `country` + `external_id` for higher CAPI Event Match Quality (EMQ).
+
+= 7.16.0 =
+* Critical Fix (Zero Double Meta Pixel Events & Confirmed-Order-Only Purchase): Added an early `<head>` `fbq` observer (`window.__wcipcFbqSeen`), `fbevents.js` `getState()` pixel check, PixelYourSite static + dynamic event detection, `autoConfig = false` on dedicated funnel pixels (stopping Meta heuristic false `Purchase` events on button clicks), strict confirmed-order status allowlist (`processing`, `on-hold`, `completed`) for Purchase Browser & CAPI events, native `woocommerce_thankyou` single-fire tracking, persistent `localStorage` + `sessionStorage` Purchase deduplication, and validated-only `AddPaymentInfo` (never fires on incomplete/fake checkout attempts).
+* Critical Fix (Catalog & Category Direct Checkout Blank Page): Fixed blank Checkout page after clicking "Order Now" on Shop/Category pages by replacing the one-shot `render_block` blank-return bug with clean `[wcipc_catalog_direct_checkout]` rendering at `the_content` priority 5 + Elementor & FSE support, explicitly flushing `WC()->cart->set_session()` and `WC()->session->save_data()` with `nocache_headers()`, and passing `wcipc_pid` for automatic self-healing cart restore if a cache/CDN drops guest cookies.
+
+= 7.15.3 =
+* Fix (Incomplete Orders Valid BD Phone Only): Enforced strict valid Bangladeshi mobile validation (`013`–`019`, exact 11 normalized digits, non-junk, non-blocklisted) on **both** frontend capture (`incomplete-orders-capture.js`) and server-side AJAX (`WCIPC_Incomplete_Orders::ajax_save_incomplete_order()`) by default, added a **Capture Valid BD Mobile Numbers Only** setting toggle, replaced deprecated `current_time('timestamp')` deduplication with `wp_timezone()`, and added a 1-click **Clean Invalid BD** button in the Incomplete Orders Recovery Studio to remove previously captured invalid rows.
+
+= 7.15.2 =
+* UI Enhancement (Sidebar Submenu & Colorful Icons): Mirrored all 5 top menubar views (**Offer Funnels**, **Product Checkout**, **Catalog & Shop**, **Incomplete Orders**, and **Protection**) inside the WordPress admin sidebar submenu with distinct colorful SVG icon badges, live pending badge on Incomplete Orders, accurate active submenu highlighting (`submenu_file`), and matching colorful icon accents in the top menubar.
+
+= 7.15.1 =
+* UI & Formatting Fix: Decoded WooCommerce local currency entities (`&#2547;&nbsp;` → clean `৳` matching store currency position & separators) across all Incomplete Orders KPI cards and cart totals, replaced the hardcoded `$` KPI icon with the store's local currency symbol, converted Lead Time & Blocked Log timestamps to exact local time (both WP timezone & browser local timezone), and redesigned the top navigation bar into a sleek single-line frosted SaaS header with zero wrapping.
+
+= 7.15.0 =
+* Feature (Bangladeshi Invalid Phone Pattern Shield): Enabled strict Bangladeshi mobile validation (`013`–`019` active BTRC prefixes, exact 11 digits) by default inside `WCIPC_Protection`, rejecting invalid characters, inactive prefixes (`010`, `011`, `012`), repeated-digit spam (`01777777777`, `01700000012`), alternating patterns (`01712121212`, `01701010101`), and sequential fakes (`12345678`, `87654321`) while auto-normalizing valid `+880` / `00880` / `10-digit` / Bangla (`০-৯`) numbers.
+* Feature (Incomplete Orders Recovery Studio): Added dedicated `WCIPC_Incomplete_Orders` engine (`{$wpdb->prefix}wcipc_incomplete_orders` table, auto-capture debounce + phone blur + `sendBeacon` exit capture, automatic cleanup when order completes) and a full-featured **Incomplete Orders** dashboard with live KPI cards, status tabs, search/date filters, CSV & JSON export, capture settings drawer, BD operator badges, and 1-tap clickable **Direct Call (`tel:`)** & **WhatsApp Call/Chat (`wa.me`)** buttons.
+
+= 7.14.0 =
+* Major Security Upgrade (Bullet-Proof Fake & Duplicate Order Shield): Rebuilt `WCIPC_Protection` to protect **ALL** WooCommerce checkouts sitewide (Offer Funnels, Single Product, Catalog Direct, Standard Checkout, CartFlows, and WooCommerce Checkout Blocks / Store API), added explicit opt-in **Admin Testing Bypass** (OFF by default so testing works immediately), normalized Bangla/Arabic digits (`০-৯`) and last-10-digit phone numbers (`017...`, `+88017...`, `0088017...`, `17...`) with wildcard/CIDR blocklists, added signed HttpOnly **Browser Device Cookie Lock**, database-backed (`wc_get_orders`, HPOS-compatible) **Phone & IP Cooldowns**, junk/BD phone validators, customizable per-rule error messages, a **Recent Blocked Attempts Log**, and **1-Click Block Phone / Block IP** buttons inside every WooCommerce Order.
+
+= 7.13.0 =
+* Critical Fix: Resolved funnel preview and Edit with Elementor critical errors by fixing double-instantiation on `action=elementor`, skipping pixel runtime inside Elementor preview mode, wrapping pixel/CAPI runtime in `\Throwable` guards, and cleaning `empty(... ?? false)` expressions in `WCIPC_Offers`.
+* UI Redesign: Sorted Offer Funnels newest-first, moved the 7-tab Offer Editor navigation into a sticky left-side vertical panel, added live `38x38px` product thumbnails beside each product selector, moved **+ Add Product Option** below the product list, and pinned a sticky Save bar across every editable panel.
+
+= 7.12.0 =
+* Feature (Per-Funnel Meta Pixel & CAPI): Added **7. Meta Pixel & CAPI** tab inside every Offer Funnel editor allowing optional individual **Meta Pixel ID**, **Token-Based Conversion API (Graph API v27.0)**, and **Test Event Code** per funnel. Fires isolated `fbq('trackSingle')` + deduplicated server-side CAPI events (`PageView`, `ViewContent`, `InitiateCheckout`, `AddToCart`, `AddPaymentInfo`, and `Purchase` with SHA-256 hashed customer PII for high EMQ), and automatically falls back to the sitewide default pixel when disabled or left blank.
+
+= 7.11.0 =
+* UI Fix (Funnel Import Modal): Constrained the Import Funnel modal to viewport height with an independently scrollable body, pinned action footer (`Cancel` & `Import Complete Funnel` always clickable), compact dropzone, and collapsible **Custom Funnel Name (Optional)** section.
+* Feature (Catalog & Shop Grid Columns): Added device-based **Products Per Row** controls for **Desktop** (`2–6` or Theme Default) and **Mobile** (`1–3` or Theme Default) synced live with the **Live Catalog Card Preview** (Desktop & Mobile frame toggle + 6 live cards) and enforced across Classic, Elementor, and WooCommerce Block product grids.
+
+= 7.10.3 =
+* Fix (Chunked Funnel Import): Fixed "Import session expired" error on domains using `utf8`/`utf8mb3` MySQL tables (which silently rejected 4-byte emojis in `wp_options`) or hosting-level persistent object caches (`object-cache.php` / Redis / Memcached). Import jobs now stage in a `.htaccess`-protected temporary file inside `wp-content/uploads/wcipc-import-tmp/` with pure-ASCII base64 DB fallback, explicit write verification, and charset-aware `_elementor_data` encoding.
+
+= 7.10.2 =
+* Updated plugin landing page URL (`Plugin URI`, `Author URI`, and updater metadata) to `https://WocomPilot-xi.netlify.app/`.
+
+= 7.10.1 =
+* Critical Hotfix: Eliminated infinite recursion between `WCIPC_Single_Product::filter_is_checkout_on_product_page()` and `WCIPC_Catalog::is_direct_checkout_page()` (which called `is_checkout()` inside a `woocommerce_is_checkout` filter chain, causing 503 Service Unavailable / Critical Errors on frontend pages while wp-admin stayed unaffected).
+
+= 7.10.0 =
+* Enhancement: Unified **Catalog & Category Direct Checkout** with WocomPilot's **Single Product Direct Checkout** form and **WocomPilot Thank You Page**—clicking any Shop or Category Direct Checkout button now renders the exact same billing fields, Size/Color selectors, compact product & quantity stepper bar, Delivery Charge cards, Direct Order button, COD protection, Meta Pixel events, and WocomPilot Thank You page (fully compatible with both Classic Checkout and WooCommerce Checkout / Order Confirmation Blocks).
+
+= 7.9.0 =
+* Feature: Added **Catalog & Shop Customizer** (`WocomPilot → Catalog & Shop`) to convert Shop, Category, Tag, and Product Grid "Add to Cart" buttons into Direct Checkout buttons (Instant Buy Now to Checkout or Product Direct Checkout Form), customize Simple & Variable button text, colors, padding, radius, and width, style Product Title & Price desktop/mobile font sizes, weights, and colors, customize Sale badges, and polish product cards—with a live Desktop/Mobile 2-card preview and full WooCommerce Classic + Block theme compatibility.
+
+= 7.8.3 =
+* Hotfix: Fixed `Undefined constant "PHP_URL_EXTENSION"` typo (changed to `PATHINFO_EXTENSION`) inside `WCIPC_Exporter::remap_elementor_node()` during Elementor landing page finalization.
+
+= 7.8.2 =
+* Critical Fix (Cross-Domain Funnel Import): Rebuilt the funnel importer into a 4-stage Chunked AJAX pipeline with a live progress bar (2 images per batch, 5 products per batch, atomic page/offer finalization) and full `\Throwable` exception protection—completely eliminating shared-hosting PHP timeouts, memory exhaustion crashes, broken Elementor designs, and unlinked landing pages.
+
+= 7.8.1 =
+* Fix (Elementor Import Design): Eliminated stale Elementor Document/CSS compilation during `admin-post.php`, normalized empty Elementor `settings` objects (`{}`), added `JSON_INVALID_UTF8_SUBSTITUTE` on import save, exported `_elementor_controls_usage`, cleared `_elementor_element_cache` & `_elementor_page_assets`, and preserved safe `<style>` blocks inside Elementor HTML widgets.
+* Fix (Landing Page Association & Checkout Styling): Paused `save_post` checkout indexing during page import, prevented `index_post_checkout_meta()` from overwriting `_wcipc_has_checkout` to `0` on linked offer pages, prioritized `_wcipc_linked_offer_id` inside `detect_instant_checkout_page()`, added a `frontend.css` render fallback guard, and switched admin page selectors to `get_posts()` while preserving linked pages.
+
+= 7.8.0 =
+* Fix (Export-Import): Added automatic discovery of associated Elementor landing pages and Thank You pages on export (even when linked only via shortcode or Elementor widget), plus complete Elementor Document API data, page templates (`elementor_canvas`), custom CSS, and safe theme layout meta.
+* Fix (Export-Import): Raised JSON decode depth (`128`), image cap (`120` images / `100 MB`), fixed WebP/AVIF media validation on PHP 7.4/8.0+, added automatic per-page Elementor CSS regeneration, and added a "Publish Imported Landing & Thank You Pages" toggle in the Import modal so imported Elementor pages appear immediately.
+
+= 7.7.0 =
+* Security: Replaced legacy Google Sheet CSV licensing with hardcoded Cloudflare Worker HTTPS API + Ed25519 asymmetric public-key signature verification (zero secrets or private keys in plugin code; cannot be overridden via wp-config.php).
+* Security: Re-bound all 7 cross-module SHA-256 seals to the hardcoded Cloudflare Worker URL and Ed25519 Public Key, and encrypted stored license keys at rest using `sodium_crypto_secretbox`.
+* Feature: Added `WCIPC_Updater` for server-gated 1-click WordPress automatic updates delivered exclusively to verified active licenses.
+
+= 7.6.0 =
+* Rebrand: Officially rebranded plugin to **WocomPilot** across all admin screens, Elementor widgets, notices, and exports (backward-compatible with legacy JSON funnel imports and all existing shortcodes/settings).
+* Branding: Replaced dashboard logo and WordPress sidebar menu icon with the new Deep Orange geometric **F** monogram icon.
+
+= 7.5.2 =
+* UI: Removed confusing Checkout Block Compatibility Note notice from the dashboard.
+* UI: Collapsed row Edit, Export, Duplicate & Delete actions into a clean 3-dot dropdown menu with icons, added confirmation alert modal for Export, and made the Shortcode column compact to give Offer & Funnel Steps and Products & Badges more room.
+* Fix: Automatically excluded WocomPilot offer landing pages and Thank You pages from default WordPress theme header navigation menus (Block Themes `core/page-list` & Classic Themes `wp_page_menu`) so themes never flood or break their header layout.
+
+= 7.5.1 =
+* Hotfix: Fixed PHP parse error in `WCIPC_Offers::index_post_checkout_meta()` regex escaping.
+
+= 7.5.0 =
+* Critical Fix: Resolved infinite recursion in `WCIPC_Thankyou::ensure_thankyou_style()`.
+* Security: Enforced server-side product & upsell allowlists on Offer Funnels and Single Product Direct Checkout (S1).
+* Security: Added session-bound cryptographic signatures (`wcipc_offer_sig` / `wcipc_sp_sig`) to prevent offer/product ID tampering (S2).
+* Security: Completed server-side validation for all custom checkout field types, option allowlists, and character length caps (S3).
+* Security: Added `WCIPC_Protection` COD bot protection module (honeypot, timer, IP/phone rate limit, duplicate guard, blocklists, CAPTCHA hook) (S4).
+* Security: Removed dead unauthenticated AJAX endpoint `instant_swap_checkout_product` (S5).
+* Security: Hardened funnel JSON importer with pre-write limits, 5 MB/image & 40 MB total download budgets, `wp_safe_remote_get` SSRF protection, `wp_kses_post` sanitization when lacking `unfiltered_html`, and draft-by-default page imports (S6).
+* Security: Added `Referrer-Policy: strict-origin-when-cross-origin`, `noindex`/`nofollow`, `nocache_headers()`, and invalid order-key rate limiting on Thank You pages (S7).
+* Security: Removed custom Plugin File Editor blocking in favor of WordPress standard `DISALLOW_FILE_EDIT` (S8).
+* Licensing: Eliminated all outbound HTTP requests on frontend visitor traffic; added transient cron lock, exponential backoff, 7-day lease + 14-day grace, dev-domain whitelist, non-autoloaded option storage, masked key display, and optional HTTPS Ed25519 API support so outages never interrupt customer checkouts.
+* Performance: Switched all plugin options to `autoload = false`, added object caching for offers, save-time `_wcipc_has_checkout` page indexing, context-aware SPL class autoloading, and single `wcipc_db_version` migration.
+* Compatibility & Lifecycle: Added `uninstall.php` with opt-in data cleanup toggle, WooCommerce missing admin notice, scoped empty-cart checkout filters, Cart/Checkout Blocks compatibility declaration, WP Consent API support for Meta Pixel, and `load_plugin_textdomain()`.
