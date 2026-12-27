@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.1.7
+Stable tag: 8.1.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,12 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.1.8 =
+* Critical Fix: Eliminated infinite recursion between `WCIPC_Incomplete_Orders::create_table()` and `maybe_migrate_legacy_table()` when upgrading pre-existing `incomplete_orders` tables or running on older MySQL/strict `NO_ZERO_DATE` environments.
+* Critical Fix: Added duplicate/legacy plugin collision guard in `wocompilot.php` so activating WocomPilot alongside an older copy shows an admin notice instead of triggering a fatal class redeclaration error.
+* Critical Fix: Moved `plugin-update-checker` initialization onto `plugins_loaded` with PHP version, slug-conflict, `Parsedown::instance()`, and `\Throwable` guards so symlinked hosts or third-party plugin conflicts never crash login or `wp-admin`.
+* Compatibility: Replaced PHP 7.3+ `array_key_first()` in `WCIPC_Pixel`, guarded `mb_strlen()` for hosts without `ext-mbstring`, and hardened `count()` in `WCIPC_Admin` for PHP 8+.
 
 = 8.1.7 =
 * Fix: Stopped WocomPilot checkout customization from injecting the store's base state/city/postcode (such as "Dhaka") into customer billing/shipping fields and orders when those fields are disabled or before a guest enters an address.
