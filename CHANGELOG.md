@@ -1,5 +1,9 @@
 # Changelog
 
+## [8.1.7] - 2026-12-27
+### Fixed
+- **Prevent Unwanted "Dhaka" / Store Base Address Injection:** Removed automatic store `base_state`, `base_city`, and `base_postcode` population from `WCIPC_Checkout_Customizer::ensure_customer_address_defaults()` and `WCIPC_Checkout_Customizer::sync_posted_checkout_address()`, cleared stale/base location fields when disabled (`billing_state`, `billing_city`, `billing_postcode`), and prevented store-base defaults from pre-filling uninitialized guest checkout fields (`filter_checkout_location_value()`).
+
 ## [8.1.6] - 2026-12-27
 ### Fixed
 - **Admin Bar Shortcut Background:** Added `background: #00000000!important;` on `li#wp-admin-bar-wcipc-edit-offer-funnel` (and `#wpadminbar li#wp-admin-bar-wcipc-edit-offer-funnel`) in `WCIPC_Frontend::print_admin_bar_edit_offer_styles()` so theme or third-party admin bar CSS cannot tint the "Edit Offer Funnel" menu item.
