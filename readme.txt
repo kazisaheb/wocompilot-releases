@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.1.5
+Stable tag: 8.1.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,9 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.1.6 =
+* UI Fix: Forced transparent background (`#00000000`) on `li#wp-admin-bar-wcipc-edit-offer-funnel` in `#wcipc-admin-bar-css` to prevent theme/plugin admin bar styles from overriding the "Edit Offer Funnel" item background.
 
 = 8.1.5 =
 * WordPress.org Compliance: Standardized plugin slug & text domain to `wocompilot` across all PHP files, created `/languages` directory, and updated `Tested up to: 7.2`.
