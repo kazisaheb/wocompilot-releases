@@ -1,5 +1,9 @@
 # Changelog
 
+## [8.1.6] - 2026-12-27
+### Fixed
+- **Admin Bar Shortcut Background:** Added `background: #00000000!important;` on `li#wp-admin-bar-wcipc-edit-offer-funnel` (and `#wpadminbar li#wp-admin-bar-wcipc-edit-offer-funnel`) in `WCIPC_Frontend::print_admin_bar_edit_offer_styles()` so theme or third-party admin bar CSS cannot tint the "Edit Offer Funnel" menu item.
+
 ## [8.1.5] - 2026-12-27
 ### WordPress.org Plugin Check Compliance
 - Standardized plugin directory (`wocompilot/`), main bootstrap file (`wocompilot.php`), and text domain (`wocompilot`) across all PHP files and added `languages/index.php`.
