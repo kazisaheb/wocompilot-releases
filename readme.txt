@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.2.0
+Stable tag: 8.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,10 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.2.1 =
+* Improved (IDE Auto-Suggestions in Normal & Expand Modes): Fixed `.CodeMirror-hints` z-index layering (`100200`) behind Expand/Fullscreen mode (`100050`), raised modal backdrop layering (`100100`), fixed `Esc` key handling so closing suggestions does not prematurely exit Expand mode, ensured `code-editor` loads before `admin.js`, and added a unified context-aware HTML, CSS & JavaScript autocomplete engine covering tags, attributes, WocomPilot/WooCommerce selectors, CSS properties/values, DOM/jQuery/WooCommerce JS APIs, and bare CSS/JS blocks.
+* Added (Code Editor Font Size Control): Added persistent `A-` / `13px` / `A+` font size adjustment buttons (`11px`–`24px`, saved in `localStorage`) inside the dark IDE toolbar across Global Header & Footer and Per-Offer Before & After Checkout editors.
 
 = 8.2.0 =
 * Feature (Independent Landing Page & Funnel Builder): Added **8. Scripts & Custom CSS** inside every individual Offer Funnel editor with full dark VS Code One Dark Pro IDE editors (`Wrap`, `Copy`, `Expand` fullscreen, modal `Clear`, live `Ln/Col` & KB meter, `+ <style>`, `+ <script>`, `+ <section>`, `+ <noscript>` quick-insert buttons).
