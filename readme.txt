@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.1.8
+Stable tag: 8.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ High-converting one-page WooCommerce instant checkout with unlimited offer funne
 
 WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and offer funnel studio:
 
-* **Unlimited Offer Funnels:** Create separate product offers with custom package badges, vertical or horizontal cards, custom product image sizes, and dedicated Elementor landing pages.
+* **Unlimited Offer Funnels & Independent Landing Page Builder:** Create separate product offers with custom package badges, vertical or horizontal cards, custom product image sizes, an optional Independent Blank Canvas layout, per-funnel Before & After Checkout HTML/Scripts/Custom CSS IDE editors, and optional Elementor integration.
 * **Optional Checkout Upsells:** Let shoppers add extra products between Billing Details and Order Summary with instant single-request cart & total updates.
 * **Single Product Direct Checkout:** Turn every WooCommerce product page into an instant direct checkout page with rearrangeable billing fields, Size/Color selectors, and mobile-responsive Thank You pages.
 * **COD Bot & Order Abuse Protection:** Built-in honeypot, minimum submission timer, per-IP and per-phone rate limiting, duplicate-order guard, blocklists, and `wcipc_verify_captcha` hook.
@@ -32,6 +32,12 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.2.0 =
+* Feature (Independent Landing Page & Funnel Builder): Added **8. Scripts & Custom CSS** inside every individual Offer Funnel editor with full dark VS Code One Dark Pro IDE editors (`Wrap`, `Copy`, `Expand` fullscreen, modal `Clear`, live `Ln/Col` & KB meter, `+ <style>`, `+ <script>`, `+ <section>`, `+ <noscript>` quick-insert buttons).
+* Feature (Per-Funnel Before & After Checkout Injection): Added independent **Before Checkout** (renders directly at the top of that offer's checkout form) and **After Checkout** (renders directly at the bottom of that offer's checkout form) fields supporting full HTML landing page sections, `<style>` CSS, `<script>` JavaScript, and automatic safe wrapping for bare CSS/JS.
+* Feature (Independent Blank Canvas Mode): Added an **Independent Blank Canvas Mode** toggle per Offer Funnel (and selectable `WocomPilot Blank Canvas` WordPress page template via `templates/canvas.php`) to hide theme headers, navbars, titles, sidebars, and footers while preserving `wp_head()`, `wp_footer()`, WooCommerce checkout, Pixels, Fraud Shield, and Custom Scripts.
+* Compatibility & Portability: Extended JSON Funnel Export/Import (`WCIPC_Exporter`) to package, sideload referenced media, remap URLs/shortcodes, and import `landing_canvas`, `scripts_enabled`, `before_checkout_code`, and `after_checkout_code` with full `unfiltered_html` security guards.
 
 = 8.1.8 =
 * Critical Fix: Eliminated infinite recursion between `WCIPC_Incomplete_Orders::create_table()` and `maybe_migrate_legacy_table()` when upgrading pre-existing `incomplete_orders` tables or running on older MySQL/strict `NO_ZERO_DATE` environments.
