@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.3.0
+Stable tag: 8.3.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,10 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.3.1 =
+* Fixed Single Product Gallery Over-Zoom / Stuck Zoom on Hover: Excluded `.zoomImg` from `.woocommerce-product-gallery` and `.wp-block-woocommerce-product-image-gallery` opacity/visibility overrides in `WCIPC_Single_Product`, `frontend.css`, and `frontend.js` `revealCanvasProductGallery()`, kept `.woocommerce-product-gallery__image` clipped (`overflow: hidden`) with unconstrained zoom dimensions (`max-width: none !important; max-height: none !important; pointer-events: none;`), and prevented premature double-initialization of `wc_product_gallery()` so hovering zooms cleanly and returns to default size when the pointer leaves.
+* Added Calligraphic "W" Plugin Directory Thumbnail Icon: Added vector `assets/icon.svg` matching WocomPilot's calligraphic "W" mark and wired `PluginUpdateChecker` (`addResultFilter`) + `plugins_api` icon metadata in `wocompilot.php`.
 
 = 8.3.0 =
 * Fixed Direct Order Button (`#place_order`) Hidden on Product Pages: Scoped `.wp-block-add-to-cart-form`, `.wp-block-woocommerce-add-to-cart-with-options`, `.elementor-widget-woocommerce-product-add-to-cart`, JetWooBuilder, Divi, Bricks, Blocksy, WoodMart, Kadence, Flatsome, and `form.cart` Add-to-Cart hide rules strictly to Add-to-Cart forms/buttons with `:not(#place_order)` and explicit `#custom-direct-checkout-wrapper button#place_order` visibility guards across `WCIPC_Single_Product`, `WCIPC_Checkout_Customizer`, `frontend.css`, and `frontend.js`.
