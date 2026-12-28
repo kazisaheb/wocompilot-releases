@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.2.2
+Stable tag: 8.2.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,12 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.2.3 =
+* Right-Side Code Preview Minimap: Added an interactive syntax-colored minimap beside every IDE code editor showing document structure, collapsed block indicators, and a live viewport frame — click or drag anywhere in the minimap to jump and scroll smoothly.
+* Dark / Light IDE Theme Switcher: Added a persistent Dark / Light theme toggle button directly in the code editor toolbar (`wcipc_ide_theme`), restyling the editor chrome, syntax palette, minimap, autocomplete dropdown, gutters, and fold pills cleanly for both modes.
+* True Edge-to-Edge Fullscreen on Expand: Updated Expand mode to fill the full viewport (`inset: 0`) with body scroll lock and elevated modal/toast/hint z-index layering.
+* Clickable Line Numbers & Fold Arrows: Both the gutter arrow (`▾` / `▸`) and the adjacent line number now highlight together on foldable lines and toggle block folding on click.
 
 = 8.2.2 =
 * IDE Code Folding for Every Block: Added clickable gutter toggles (`▾` / `▸`) and a toolbar `Fold` / `Unfold` button to collapse and expand `<></>` HTML tags, multi-line CSS/JS `{ }` blocks, and comments across all WocomPilot code editors.
