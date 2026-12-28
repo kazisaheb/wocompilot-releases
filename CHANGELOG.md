@@ -1,5 +1,9 @@
 # Changelog
 
+## [8.2.5] - 2026-12-28
+### Changed
+- **Top-Left Expand / Exit Fullscreen Button:** Replaced the 3 decorative header dots in `.wcipc-ide-title-group` with the single functional `Expand` / `Exit` button and removed the redundant right-side Expand button so `Clear`, `Save`, and all IDE controls stay comfortably visible on one row.
+
 ## [8.2.4] - 2026-12-28
 ### Added
 - **Search & Replace in IDE Editors:** Added an inline Find & Replace bar (`Find` button or `Ctrl+F` / `Cmd+F` / `Ctrl+H`) featuring Match Case (`Aa`), Regular Expressions (`.*`), live match count and navigation (`Enter` / `Shift+Enter`), automatic expansion of collapsed `<></>` blocks containing active matches, Replace, and single-undo Replace All.
