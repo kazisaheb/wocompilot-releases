@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.2.8
+Stable tag: 8.2.9
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,10 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.2.9 =
+* Fixed Hide Default "Add to Cart" Button on Product Page Direct Checkout: Replaced `.product-type-simple` / `.single-product`-dependent selectors with high-specificity `<head>` inline CSS (`#wcipc-sp-hide-atc-css`), updated `frontend.css` rules covering classic WooCommerce, Elementor, WooCommerce Blocks (`wp-block-add-to-cart-form`, `wp-block-woocommerce-add-to-cart-with-options`), Divi, Bricks, and sticky Add-to-Cart bars, and added `frontend.js` inline-important DOM + `MutationObserver` enforcement while keeping variation dropdowns and swatches visible for variable products.
+* Added Independent Blank Canvas Mode for Product Page Direct Checkout: Added `landing_canvas` (`#wcipc_sp_landing_canvas`) inside `Product Page Direct Checkout -> Activation & Product Page Display`, wired `WCIPC_Single_Product::is_canvas_mode_active()` into `WCIPC_Frontend::should_use_canvas_template()`, updated `templates/canvas.php` to render Elementor Pro Single templates or clean WooCommerce `content-single-product` layout inside `.wcipc-sp-canvas-container`, and added responsive canvas styles without theme header, navbar, page title, sidebar, or footer.
 
 = 8.2.8 =
 * Moved Checkout Form Max-Width & Custom ID to Panel 1: Moved `Checkout Form Max-Width (Per Funnel)` and `Custom Checkout Form ID (Optional)` into `Package Card Display & Styling` inside Tab `1. Products & Offer`.
