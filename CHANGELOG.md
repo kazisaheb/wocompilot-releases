@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.2.2] - 2026-12-28
+### Added
+- **IDE Code Folding (`<></>` & `{ }` Blocks):** Added clickable gutter toggles (`▾` / `▸`) and a toolbar `Fold` / `Unfold` button for collapsing and expanding `<section>`, `<style>`, `<script>`, `<div>`, multi-line `{ ... }` CSS/JS rules, and comment blocks (`<!-- -->`, `/* */`).
+- **Auto-Collapse with Save & Color-Highlighted Block Pills:** Top-level `<></>` blocks automatically collapse on Save and when opening saved code, displaying color-coded pills (`--section`, `--html`, `--css`, `--js`, `--brace`, `--comment`), hidden line counts, and matching left-border row highlights.
+- **In-Editor Save Button & Shortcut (`Ctrl+S` / `Cmd+S`):** Added a `Save` button directly in each code editor's top toolbar that saves changes inline via WordPress form POST (`fetch`) without reloading or closing Expand/fullscreen mode, while auto-collapsing saved blocks.
+
 ## [8.2.1] - 2026-12-28
 ### Improved
 - **Context-Aware HTML, CSS & JavaScript Auto-Suggestions (Normal & Expand Fullscreen Modes):**
