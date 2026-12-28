@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.2.1
+Stable tag: 8.2.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,11 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.2.2 =
+* IDE Code Folding for Every Block: Added clickable gutter toggles (`▾` / `▸`) and a toolbar `Fold` / `Unfold` button to collapse and expand `<></>` HTML tags, multi-line CSS/JS `{ }` blocks, and comments across all WocomPilot code editors.
+* Auto-Collapse on Save & Highlighted Collapsed Pills: Top-level `<></>` blocks now auto-collapse when loading saved code or saving, with color-coded inline pills (`<section>`, `<style>`, `<script>`, `<div>`, `{ }`, comments) and left-accent row highlighting so folded blocks are easy to distinguish.
+* Direct In-Editor Save Button: Added an orange `Save` button directly in the IDE toolbar (plus `Ctrl+S` / `Cmd+S`) supporting quick AJAX saves without page reload or leaving Expand/fullscreen mode.
 
 = 8.2.1 =
 * Improved (IDE Auto-Suggestions in Normal & Expand Modes): Fixed `.CodeMirror-hints` z-index layering (`100200`) behind Expand/Fullscreen mode (`100050`), raised modal backdrop layering (`100100`), fixed `Esc` key handling so closing suggestions does not prematurely exit Expand mode, ensured `code-editor` loads before `admin.js`, and added a unified context-aware HTML, CSS & JavaScript autocomplete engine covering tags, attributes, WocomPilot/WooCommerce selectors, CSS properties/values, DOM/jQuery/WooCommerce JS APIs, and bare CSS/JS blocks.
