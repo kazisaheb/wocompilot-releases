@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.2.3
+Stable tag: 8.2.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,11 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.2.4 =
+* Find & Replace Panel: Added an inline Search & Replace bar (`Find` toolbar button or `Ctrl+F` / `Ctrl+H`) with match case (`Aa`), regular expressions (`.*`), match counter navigation (`Enter` / `Shift+Enter`), auto-unfolding of matches inside collapsed `<></>` blocks, single Replace, and atomic undoable Replace All.
+* Top-Left Expand / Exit Fullscreen Icon: Added a dedicated Expand / Exit Fullscreen icon button directly in the top-left corner beside the IDE window controls, synced with the Expand button and `Esc` shortcut.
+* Fixed Line-Arrow & Pill Collapsing Conflicts: Switched fold mark detection to avoid end-of-line `findMarks` boundary misses, isolated the fold gutter cleanly (`wcipc-foldgutter` with `foldGutter: false`), separated pill `mousedown`/`click` handling with `handleMouseEvents: false` so `<></>` clicks never conflict with cursor/selection or line arrows, and preserved active folded row highlights on Line 1.
 
 = 8.2.3 =
 * Right-Side Code Preview Minimap: Added an interactive syntax-colored minimap beside every IDE code editor showing document structure, collapsed block indicators, and a live viewport frame — click or drag anywhere in the minimap to jump and scroll smoothly.
