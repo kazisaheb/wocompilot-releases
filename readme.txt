@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.2.9
+Stable tag: 8.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,14 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.3.0 =
+* Fixed Direct Order Button (`#place_order`) Hidden on Product Pages: Scoped `.wp-block-add-to-cart-form`, `.wp-block-woocommerce-add-to-cart-with-options`, `.elementor-widget-woocommerce-product-add-to-cart`, JetWooBuilder, Divi, Bricks, Blocksy, WoodMart, Kadence, Flatsome, and `form.cart` Add-to-Cart hide rules strictly to Add-to-Cart forms/buttons with `:not(#place_order)` and explicit `#custom-direct-checkout-wrapper button#place_order` visibility guards across `WCIPC_Single_Product`, `WCIPC_Checkout_Customizer`, `frontend.css`, and `frontend.js`.
+* Fixed & Restored Independent Blank Canvas Mode for Product Page Direct Checkout: Restored `#wcipc_sp_landing_canvas` with full Block/FSE Theme support (`WCIPC_Frontend::prepare_canvas_block_template_html()` stripping theme header, navbar, breadcrumbs, sidebar, and footer inside expanded patterns), Elementor Pro Single templates, and Classic WooCommerce `content-single-product` layout inside `.wcipc-sp-canvas-container` with zero-specificity `:where()` grid fallback, WooCommerce gallery script/style enqueues, and forced product media visibility so galleries never stay hidden at `opacity: 0`.
+* Added Independent Blank Canvas Mode for Catalog & Category Page Customizer: Added `#wcipc_cat_landing_canvas` and `WCIPC_Catalog::is_canvas_mode_active()` supporting Block Themes (FSE), Elementor Archives, and Classic WooCommerce loops + Catalog Direct Checkout inside `.wcipc-cat-canvas-container`.
+* Added Custom Header & Footer Script / CSS Injection for Product & Catalog Pages: Added Offer-Funnel-style IDE HTML/CSS/JS injection (`scripts_enabled`, `scripts_exclude_admins`, `<head>`/Before Checkout & `</body>`/After Checkout for Single Product; `<head>`/Before Catalog & `</body>`/After Catalog for Catalog & Category pages) via shared `WCIPC_Custom_Scripts::render_section_snippet()`.
+* Collapsible Script Injector Editors (Collapsed by Default): Wrapped every Script / Custom CSS IDE editor across Offer Funnels, Product Checkout, Catalog & Shop, and Global Header & Footer inside `.wcipc-collapsible-card.is-collapsed` accordions showing live `Empty` / `Code Added · KB` badges and refreshing CodeMirror cleanly on expand.
+* Fixed Duplicate Stray "Add Upsell Product" Button Under "(After Order Summary)": Removed the misplaced `#wcipc-add-upsell-row` footers under Custom Action Buttons in Offer Funnel Tab 6 and Product Checkout Card 5 so `Add Upsell Product` under **2. Upsells** works cleanly.
 
 = 8.2.9 =
 * Fixed Hide Default "Add to Cart" Button on Product Page Direct Checkout: Replaced `.product-type-simple` / `.single-product`-dependent selectors with high-specificity `<head>` inline CSS (`#wcipc-sp-hide-atc-css`), updated `frontend.css` rules covering classic WooCommerce, Elementor, WooCommerce Blocks (`wp-block-add-to-cart-form`, `wp-block-woocommerce-add-to-cart-with-options`), Divi, Bricks, and sticky Add-to-Cart bars, and added `frontend.js` inline-important DOM + `MutationObserver` enforcement while keeping variation dropdowns and swatches visible for variable products.
