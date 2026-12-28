@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.3.1
+Stable tag: 8.3.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,10 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.3.2 =
+* Fixed Related Products, Upsells & Cross-Sells Order Button Layout in Single Product Blank Canvas Mode: Restricted the 2-column single-product canvas grid in `frontend.css` strictly to `.wcipc-sp-canvas-container > div.product:has(> .woocommerce-product-gallery):has(> .entry-summary)` instead of matching nested `ul.products li.product` cards, preventing Related Products `Order Now` buttons from shifting into a side column beside product thumbnails.
+* Fixed Single Product Blank Canvas Wrapper Spacing & Add-to-Cart Exclusions: Scoped zero-margin canvas rules strictly to Offer landing pages so Single Product Direct Checkout keeps clean vertical breathing room, added `:not(.related *):not(.upsells *):not(.cross-sells *):not(ul.products *)` exclusions on `[name="add-to-cart"]` and `.summary .add_to_cart_button` hide rules, and added crisp top spacing for classic & Block Theme Catalog Direct Checkout buttons in `WCIPC_Catalog`.
 
 = 8.3.1 =
 * Fixed Single Product Gallery Over-Zoom / Stuck Zoom on Hover: Excluded `.zoomImg` from `.woocommerce-product-gallery` and `.wp-block-woocommerce-product-image-gallery` opacity/visibility overrides in `WCIPC_Single_Product`, `frontend.css`, and `frontend.js` `revealCanvasProductGallery()`, kept `.woocommerce-product-gallery__image` clipped (`overflow: hidden`) with unconstrained zoom dimensions (`max-width: none !important; max-height: none !important; pointer-events: none;`), and prevented premature double-initialization of `wc_product_gallery()` so hovering zooms cleanly and returns to default size when the pointer leaves.
