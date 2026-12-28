@@ -1,5 +1,25 @@
 # Changelog
 
+## [8.3.0] - 2026-12-28
+### Fixed
+- **Direct Order Button (`#place_order`) Visibility & Cross-Theme Add-to-Cart Hiding:**
+  - Scoped `.wp-block-add-to-cart-form`, `.wp-block-woocommerce-add-to-cart-with-options`, `.elementor-widget-woocommerce-product-add-to-cart`, JetWooBuilder, Divi, Bricks, Blocksy, WoodMart, Kadence, Flatsome, and `form.cart` hide selectors strictly to Add-to-Cart forms/buttons with `:not(#place_order)` and `:not(.woocommerce-checkout)` across `WCIPC_Single_Product::print_hide_add_to_cart_css()`, `assets/css/frontend.css`, and `assets/js/frontend.js`.
+  - Added explicit `#custom-direct-checkout-wrapper` / `#place_order` visibility protection in `WCIPC_Checkout_Customizer::build_button_inline_css()`, frontend CSS, JS cleanup, and checkout box fallback styles.
+- **Product Media Visibility in Independent Blank Canvas Mode:**
+  - Restored and hardened Product Page `Independent Blank Canvas Mode` (`#wcipc_sp_landing_canvas`) across Block/FSE themes (`WCIPC_Frontend::prepare_canvas_block_template_html()` with header/footer/navbar/breadcrumb/sidebar pattern filtering), Elementor Pro Single templates, and Classic WooCommerce `content-single-product` inside `templates/canvas.php`.
+  - Enqueued WooCommerce single-product gallery scripts & styles (`wc-single-product`, `flexslider`, `zoom`, `photoswipe*`, `woocommerce-general`, `woocommerce-layout`) on product canvas pages and added CSS + `frontend.js` `revealCanvasProductGallery()` safeguards so `.woocommerce-product-gallery` never remains stuck at `opacity: 0`.
+  - Applied zero-specificity `:where()` 2-column/mobile layout rules on `.wcipc-sp-canvas-container` so modern themes keep their own product styling while starter/classic themes receive a clean responsive grid.
+- **Duplicate Stray "Add Upsell Product" Button Under "(After Order Summary)":**
+  - Removed the two misplaced `#wcipc-add-upsell-row` footers under `Custom Action Buttons (After Order Summary)` in Offer Funnel Tab 6 and Product Checkout Card 5, eliminating the duplicate `#wcipc-add-upsell-row` ID conflict so **Add Upsell Product** under **2. Upsells** works cleanly.
+
+### Added
+- **Independent Blank Canvas Mode for Catalog & Category Page Customizer:**
+  - Added `landing_canvas` (`#wcipc_cat_landing_canvas`) in `WCIPC_Catalog` and `Catalog & Category Page Customizer` admin UI, integrated `WCIPC_Catalog::is_canvas_mode_active()` into `WCIPC_Frontend::should_use_canvas_template()`, and added Block Theme (FSE), Elementor Archive, and Classic WooCommerce loop + Catalog Direct Checkout canvas rendering in `templates/canvas.php` and `assets/css/frontend.css`.
+- **Custom Header & Footer Script / CSS Injection for Single Product & Catalog Pages:**
+  - Extracted shared `WCIPC_Custom_Scripts::render_section_snippet()` & `WCIPC_Custom_Scripts::has_visual_html()`, adding Offer-Funnel-style IDE script/CSS editors (`scripts_enabled`, `scripts_exclude_admins`, `<head>`/Before & `</body>`/After code) directly inside `Product Page Direct Checkout` and `Catalog & Shop`.
+- **Collapsible Script Injector Cards (Collapsed by Default):**
+  - Added `WCIPC_Admin::render_collapsible_script_card()` wrapping every Script / CSS IDE editor across Offer Funnels, Product Checkout, Catalog & Shop, and Global Header & Footer in a clean collapsible panel collapsed by default with live `Empty` / `Code Added · KB` status pills and automatic CodeMirror refresh + auto-collapse upon expansion.
+
 ## [8.2.9] - 2026-12-28
 ### Fixed
 - **Forced "Hide Default Add to Cart Button" Enforcement (`Product Page Direct Checkout`):**
