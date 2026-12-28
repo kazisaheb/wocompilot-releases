@@ -1,5 +1,16 @@
 # Changelog
 
+## [8.3.1] - 2026-12-28
+### Fixed
+- **Single Product Media Over-Zoom & Stuck Hover Zoom:**
+  - Excluded `img.zoomImg` from `.woocommerce-product-gallery`, `.wp-block-woocommerce-product-image-gallery`, and `.wp-block-woocommerce-product-gallery` opacity/visibility overrides in `WCIPC_Single_Product::print_hide_add_to_cart_css()`, `assets/css/frontend.css`, and `assets/js/frontend.js` `revealCanvasProductGallery()`.
+  - Enforced `.woocommerce-product-gallery__image { position: relative; overflow: hidden; }` clipping and `img.zoomImg` bounds (`max-width: none !important; max-height: none !important; pointer-events: none;`) without forcing `display: block` / `max-width: 100%` onto zoom layers.
+  - Updated `revealCanvasProductGallery()` to defer fallback `wc_product_gallery(wc_single_product_params)` initialization cleanly until after `window.load` and only when WooCommerce has not already bound `.data('product_gallery')` or `.zoomImg`, eliminating duplicate zoom bindings and ensuring the product image resets to default size on mouse leave.
+
+### Added
+- **Calligraphic "W" Plugin Directory Thumbnail Icon:**
+  - Added WocomPilot's calligraphic "W" vector icon at `assets/icon.svg` for `PluginUpdateChecker::setIconsFromLocalAssets()`, and wired `addResultFilter` + `plugins_api` (`plugin_information`) icon metadata in `wocompilot.php` so the thumbnail appears cleanly in WordPress Updates, Plugins details modals, and plugin directory feeds.
+
 ## [8.3.0] - 2026-12-28
 ### Fixed
 - **Direct Order Button (`#place_order`) Visibility & Cross-Theme Add-to-Cart Hiding:**
