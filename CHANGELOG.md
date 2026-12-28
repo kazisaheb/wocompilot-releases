@@ -1,5 +1,10 @@
 # Changelog
 
+## [8.2.7] - 2026-12-28
+### Added
+- **Per-Funnel Checkout Form Max-Width Selector:** Added independent `checkout_max_width` storage, sanitization (`WCIPC_Offers::sanitize_checkout_max_width()`), preset selector (`680px`, `780px`, `960px`, `1140px`, `full`, or `custom` `320–2400px`), and frontend `.wcipc-checkout-form-anchor` width scoping so each funnel controls its checkout width independently without shrinking full-bleed Before/After landing sections.
+- **Optional Custom Checkout Form ID Field (`#wcipc_checkout_form_id`):** Replaced the hardcoded pre-inserted `#wocompilot_checkout` ID with an optional per-funnel custom ID field (`WCIPC_Offers::sanitize_checkout_form_id()`), omitted from the DOM when blank, and automatically suggested in IDE CSS `#`, HTML `id=`, and `href="#..."` autocomplete when filled in.
+
 ## [8.2.6] - 2026-12-28
 ### Added
 - **Order Button Alignment (`Left` / `Center` / `Right`):** Added a 3-way `button_align` selector in Order Button settings whenever `Full Width Button (100%)` is disabled, with instant Live Checkout Preview updates and theme-agnostic frontend alignment rules in `WCIPC_Checkout_Customizer::build_button_inline_css()`.
