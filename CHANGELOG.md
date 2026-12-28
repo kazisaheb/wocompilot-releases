@@ -1,5 +1,14 @@
 # Changelog
 
+## [8.2.1] - 2026-12-28
+### Improved
+- **Context-Aware HTML, CSS & JavaScript Auto-Suggestions (Normal & Expand Fullscreen Modes):**
+  - Fixed `.CodeMirror-hints` layering (`z-index: 100200`) so autocomplete popups render crisply on top of the expanded fullscreen IDE window (`z-index: 100050`) and styled `.CodeMirror-hints` with a matching VS Code One Dark Pro dark theme and language badges (`HTML`, `ATTR`, `CSS`, `VAL`, `JS`, `DOM`, `WC`).
+  - Fixed `Esc` priority when expanded so pressing `Esc` closes an open autocomplete menu first without exiting fullscreen mode, raised `.wcipc-modal-backdrop` (`z-index: 100100`) for Clear confirmation inside fullscreen, fixed `.wcipc-ide-body` flexbox sizing in fullscreen, and guaranteed `code-editor` loads as a script dependency before `admin.js`.
+  - Added a unified context-aware autocomplete engine (`smartCodeHint` + `inputRead` + `Ctrl+Space` / `Cmd+Space` / `Alt+/`) supporting HTML tags/attributes/values, CSS properties/values/at-rules/WocomPilot selectors (both inside `<style>` and bare CSS), and JavaScript/DOM/jQuery/WooCommerce checkout hooks (both inside `<script>` and bare JS).
+- **Code Editor Font Size Adjustment Buttons:**
+  - Added `A-` / `13px` / `A+` font size controls (`11px`–`24px`, click size pill to reset to `13px`, persisted via `localStorage`) to every dark IDE toolbar across Global Header & Footer and Per-Offer Before & After Checkout editors.
+
 ## [8.2.0] - 2026-12-28
 ### Added
 - **Independent Landing Page & Funnel Builder (`8. Scripts & Custom CSS` Per Offer Funnel):**
