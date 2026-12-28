@@ -1,5 +1,17 @@
 # Changelog
 
+## [8.3.2] - 2026-12-28
+### Fixed
+- **Related Products, Upsells & Cross-Sells Order Button Layout in Blank Canvas Mode:**
+  - Scoped `.wcipc-sp-canvas-container` 2-column desktop / 1-column mobile layout rules in `assets/css/frontend.css` strictly to `> div.product:has(> .woocommerce-product-gallery):has(> .entry-summary)` and added a `ul.products li.product { display: block; }` guard so loop product cards inside Related Products, Upsells, and Cross-Sells never split into 2-column grids with misplaced Order buttons.
+- **Canvas Checkout Spacing & Loop Button Protections:**
+  - Scoped the zero-margin canvas `#custom-direct-checkout-wrapper` reset strictly to offer landing pages (`:not(.wcipc-sp-canvas-page):not(.wcipc-cat-canvas-page)`) so Single Product Blank Canvas retains clean `22px 0 28px 0` vertical spacing.
+  - Added `:not(.related *):not(.upsells *):not(.cross-sells *):not(ul.products *)` guards to `[name="add-to-cart"]` and `.summary .add_to_cart_button` hide selectors in `WCIPC_Single_Product` and `assets/css/frontend.css`.
+
+### Improved
+- **Catalog & Related Product Card Button Spacing:**
+  - Added clean `10px` top margin and full/auto block-button wrapper alignment in `WCIPC_Catalog::print_catalog_inline_css()` across classic WooCommerce grids and Block Theme `wcipc-block-direct-wrap` buttons.
+
 ## [8.3.1] - 2026-12-28
 ### Fixed
 - **Single Product Media Over-Zoom & Stuck Hover Zoom:**
