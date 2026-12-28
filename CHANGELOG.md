@@ -1,5 +1,17 @@
 # Changelog
 
+## [8.2.9] - 2026-12-28
+### Fixed
+- **Forced "Hide Default Add to Cart Button" Enforcement (`Product Page Direct Checkout`):**
+  - Removed the `.single-product` and `.product-type-simple` ancestor dependencies that caused hiding to fail on Elementor Pro Single Product templates, WooCommerce Block templates (`wp-block-add-to-cart-form`, `wp-block-woocommerce-add-to-cart-with-options`), Divi, Bricks, and custom themes.
+  - Added early high-specificity `<style id="wcipc-sp-hide-atc-css">` output in `wp_head` (priority `999`) via `WCIPC_Single_Product::print_hide_add_to_cart_css()` plus updated `assets/css/frontend.css` rules covering classic, builder, block, and sticky Add-to-Cart bars while preserving variation dropdowns, swatches, and `.woocommerce-variation` details on variable products and excluding `#custom-direct-checkout-wrapper` and related/upsell product loops.
+  - Added `data-hide-atc="1"` and `forceHideDefaultAddToCart()` + `MutationObserver` + variation event hooks (`found_variation`, `show_variation`, `hide_variation`, `reset_data`, `wc_variation_form`, `updated_checkout`) in `assets/js/frontend.js` so dynamic theme scripts can never unhide the default Add to Cart button.
+
+### Added
+- **Independent Blank Canvas Mode for Product Page Direct Checkout:**
+  - Added `landing_canvas` option (`#wcipc_sp_landing_canvas`) in `WCIPC_Single_Product` and a full-width **Independent Blank Canvas Mode** toggle tile in `Product Page Direct Checkout -> Activation & Product Page Display`.
+  - Updated `WCIPC_Frontend::should_use_canvas_template()` (priority `999`) and `templates/canvas.php` so active single product pages hide the theme's header, navbar, page title, sidebar, and footer while cleanly rendering Elementor Pro single product templates or WooCommerce `content-single-product` inside a responsive `.wcipc-sp-canvas-container` (preserving `wp_head()`, `wp_footer()`, Meta/TikTok Pixels, Incomplete Orders, Fraud Shield, and Custom Scripts).
+
 ## [8.2.8] - 2026-12-28
 ### Changed & Fixed
 - **Moved Funnel Max-Width & Custom ID to `1. Products & Offer`:** Placed `Checkout Form Max-Width (Per Funnel)` and `Custom Checkout Form ID (Optional)` inside `Package Card Display & Styling` (Card 1B) for quicker access alongside layout and accent styling.
