@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.2.3] - 2026-12-28
+### Added
+- **Right-Side Code Preview Minimap:** Added a live syntax-colored `<canvas>` code overview minimap on the right side of every IDE editor with click and drag viewport scrolling, scaled document preview, and color-coded markers for collapsed `<></>` and `{ }` blocks.
+- **Dark / Light Code Editor Theme Switcher:** Added a toolbar theme toggle button (`Light` / `Dark`, persisted in `localStorage`) that switches the editor frame, syntax highlighting tokens, minimap palette, autocomplete suggestions popup, gutters, fold pills, and status bar between VS Code One Dark Pro and Clean Studio Light+.
+- **True Fullscreen Expand Mode & Layering:** Updated `.wcipc-ide-window.is-fullscreen` to fill the full viewport edge-to-edge (`inset: 0`) with body scroll lock and elevated toast (`100150`), modal (`100160`), and hint (`100200`) stacking order.
+- **Line Number + Fold Arrow Collapsing:** Clicking either a foldable line number (`CodeMirror-linenumbers`) or its fold arrow (`CodeMirror-foldgutter`) now collapses or expands the `<></>` or `{ }` block, with matching hover cues on foldable gutter rows.
+
 ## [8.2.2] - 2026-12-28
 ### Added
 - **IDE Code Folding (`<></>` & `{ }` Blocks):** Added clickable gutter toggles (`▾` / `▸`) and a toolbar `Fold` / `Unfold` button for collapsing and expanding `<section>`, `<style>`, `<script>`, `<div>`, multi-line `{ ... }` CSS/JS rules, and comment blocks (`<!-- -->`, `/* */`).
