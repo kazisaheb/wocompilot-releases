@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.3.3] - 2026-12-28
+### Fixed
+- **WordPress Shortcode Support in Before/After Checkout & Header/Footer Injectors:**
+  - Added `WCIPC_Custom_Scripts::contains_shortcode()` so standalone WordPress shortcodes (e.g., slider shortcodes like `[swiftslide id="49"]`) and mixed HTML + shortcode snippets are never misclassified as bare JavaScript and wrapped in `<script>` tags by `prepare_output()`.
+  - Added `WCIPC_Custom_Scripts::render_shortcodes_safely()` using `do_shortcode()` while masking `<script>`, `<style>`, `<noscript>`, `<textarea>`, `<pre>`, and HTML comments with `strtr()`, temporarily neutralizing WocomPilot's own shortcodes (`custom_product_checkout`, `wcipc_catalog_direct_checkout`, `wcipc_thankyou`) via `try/finally` with a re-entrancy depth guard, and memoizing rendered section snippets per request so shortcodes never run twice across `wp_head` and checkout/catalog body hooks.
+
 ## [8.3.2] - 2026-12-28
 ### Fixed
 - **Related Products, Upsells & Cross-Sells Order Button Layout in Blank Canvas Mode:**
