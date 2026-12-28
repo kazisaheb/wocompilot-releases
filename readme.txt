@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.2.5
+Stable tag: 8.2.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,12 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.2.6 =
+* Fixed Expand-Exit Code Editor Cut-Off: Anchored `.wcipc-ide-minimap-canvas` with absolute positioning inside `.wcipc-ide-minimap`, enforced normal `300px` body height cleanly, removed inline canvas pixel height locks, and synced `cm.setSize()` + `requestAnimationFrame` refresh so exiting fullscreen restores the full code view and status bar without clipping.
+* Moved Add Upsell Product Button Below Table: Placed `#wcipc-add-upsell-row` inside `.wcipc-table-add-footer` below `#wcipc-upsell-items-table`, matching the main Offer Products layout.
+* Order Button Alignment (Left / Center / Right): Added `#wcipc_btn_align_field` (`left`, `center`, `right`) under Order Button settings when `Full Width Button (100%)` is OFF, updating both the Live Checkout Preview and frontend WooCommerce checkout CSS cleanly across themes.
+* Dedicated Checkout Form Jump ID (`#wocompilot_checkout`): Added unique `#wocompilot_checkout` anchor wrapper around the checkout form (with `scroll-margin-top: 24px`) so landing page CTA links can jump straight to checkout.
 
 = 8.2.5 =
 * Top-Left Expand / Exit Toolbar Layout: Replaced the decorative 3-dot traffic light icons in the top-left corner with the functional Expand / Exit fullscreen button and removed the duplicate right-side Expand button, giving right-side actions (`Clear` and `Save`) more breathing room.
