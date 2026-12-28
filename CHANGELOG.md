@@ -1,5 +1,14 @@
 # Changelog
 
+## [8.2.6] - 2026-12-28
+### Added
+- **Order Button Alignment (`Left` / `Center` / `Right`):** Added a 3-way `button_align` selector in Order Button settings whenever `Full Width Button (100%)` is disabled, with instant Live Checkout Preview updates and theme-agnostic frontend alignment rules in `WCIPC_Checkout_Customizer::build_button_inline_css()`.
+- **Dedicated Checkout Anchor (`#wocompilot_checkout`):** Wrapped the rendered checkout form with a unique `#wocompilot_checkout` container (and native checkout fallback anchor + `scroll-margin-top: 24px`) plus IDE HTML/href autocomplete suggestions so landing page CTAs can jump directly to checkout.
+
+### Changed & Fixed
+- **Expand-Exit Viewport Cut-Off Fix:** Positioned `.wcipc-ide-minimap-canvas` absolutely inside `.wcipc-ide-minimap`, locked normal non-fullscreen IDE height cleanly to `300px`, cleared stale inline canvas dimensions on fullscreen toggle, and invoked `cm.setSize()` + `requestAnimationFrame` refresh on `Expand` / `Exit`.
+- **Add Upsell Product Placement:** Moved the `Add Upsell Product` button (`#wcipc-add-upsell-row`) below `#wcipc-upsell-items-table` inside `.wcipc-table-add-footer` to match the Offer Products table footer.
+
 ## [8.2.5] - 2026-12-28
 ### Changed
 - **Top-Left Expand / Exit Fullscreen Button:** Replaced the 3 decorative header dots in `.wcipc-ide-title-group` with the single functional `Expand` / `Exit` button and removed the redundant right-side Expand button so `Clear`, `Save`, and all IDE controls stay comfortably visible on one row.
