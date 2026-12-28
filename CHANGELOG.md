@@ -1,5 +1,10 @@
 # Changelog
 
+## [8.2.8] - 2026-12-28
+### Changed & Fixed
+- **Moved Funnel Max-Width & Custom ID to `1. Products & Offer`:** Placed `Checkout Form Max-Width (Per Funnel)` and `Custom Checkout Form ID (Optional)` inside `Package Card Display & Styling` (Card 1B) for quicker access alongside layout and accent styling.
+- **Fixed Custom Checkout Form ID Field Appearance:** Styled `#wcipc_checkout_form_id` with a dedicated `.wcipc-prefix-input-group` container and left `.wcipc-prefix-badge` (`#`) so the input box border and focus highlight remain clearly visible.
+
 ## [8.2.7] - 2026-12-28
 ### Added
 - **Per-Funnel Checkout Form Max-Width Selector:** Added independent `checkout_max_width` storage, sanitization (`WCIPC_Offers::sanitize_checkout_max_width()`), preset selector (`680px`, `780px`, `960px`, `1140px`, `full`, or `custom` `320–2400px`), and frontend `.wcipc-checkout-form-anchor` width scoping so each funnel controls its checkout width independently without shrinking full-bleed Before/After landing sections.
