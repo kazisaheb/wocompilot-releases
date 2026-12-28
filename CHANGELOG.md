@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.2.0] - 2026-12-28
+### Added
+- **Independent Landing Page & Funnel Builder (`8. Scripts & Custom CSS` Per Offer Funnel):**
+  - Added a dedicated **8. Scripts & Custom CSS** tab inside every Offer Funnel editor powered by the full VS Code One Dark Pro CodeMirror IDE (`Wrap`, `Copy`, `Expand` fullscreen, modal-confirmed `Clear`, live `Ln/Col`, line count, 200 KB meter, and `+ <style>`, `+ <script>`, `+ <section>`, `+ <noscript>` snippet helpers).
+  - Added **Before Checkout** (renders directly at the top of the offer's checkout form) and **After Checkout** (renders directly at the bottom of the offer's checkout form) fields per individual offer funnel, supporting full HTML landing sections, `<style>` CSS, `<script>` tags, and smart bare CSS/JS auto-wrapping via `WCIPC_Custom_Scripts::render_offer_snippet()`.
+  - Added **Independent Blank Canvas Mode** (`templates/canvas.php` & selectable `WocomPilot Blank Canvas` page template) per Offer Funnel so standalone landing pages hide theme headers, navbars, page titles, sidebars, and footers while preserving `wp_head()`, `wp_footer()`, Meta/TikTok Pixels, Incomplete Orders capture, Fraud Shield, and Global/Per-Funnel scripts.
+  - Added `Canvas` and `Scripts & CSS` status chips on the Offer Funnels table and expanded JSON Funnel Export/Import (`WCIPC_Exporter`) to bundle, sideload referenced images inside `before_checkout_code` / `after_checkout_code`, and restore per-offer custom landing code across sites safely (`unfiltered_html` + `manage_options` guarded).
+
 ## [8.1.8] - 2026-12-27
 ### Fixed
 - **Prevent Activation & Dashboard Critical Errors Across Hosting Setups:**
