@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.3.2
+Stable tag: 8.3.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,10 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.3.3 =
+* Fixed Shortcode Rendering in Header/Before & Footer/After Script Injectors: Added `WCIPC_Custom_Scripts::contains_shortcode()` and `WCIPC_Custom_Scripts::render_shortcodes_safely()` so WordPress `[shortcodes]` (such as sliders like `[swiftslide id="49"]`, template shortcodes, or galleries) pasted standalone or alongside HTML execute cleanly instead of printing as raw text or being miswrapped in `<script>` tags.
+* Safe Conflict & Recursion Protections: Masked inline `<script>`, `<style>`, `<noscript>`, `<textarea>`, `<pre>`, and HTML comments before running `do_shortcode()`, guarded WocomPilot's own shortcodes (`[custom_product_checkout]`, `[wcipc_catalog_direct_checkout]`, `[wcipc_thankyou]`) against infinite recursion, memoized rendered sections per request to prevent duplicate slider execution across `<head>` and body hooks, and kept Global Header `<head>` safe from invalid visual HTML elements.
 
 = 8.3.2 =
 * Fixed Related Products, Upsells & Cross-Sells Order Button Layout in Single Product Blank Canvas Mode: Restricted the 2-column single-product canvas grid in `frontend.css` strictly to `.wcipc-sp-canvas-container > div.product:has(> .woocommerce-product-gallery):has(> .entry-summary)` instead of matching nested `ul.products li.product` cards, preventing Related Products `Order Now` buttons from shifting into a side column beside product thumbnails.
