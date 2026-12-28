@@ -1,5 +1,17 @@
 # Changelog
 
+## [8.2.4] - 2026-12-28
+### Added
+- **Search & Replace in IDE Editors:** Added an inline Find & Replace bar (`Find` button or `Ctrl+F` / `Cmd+F` / `Ctrl+H`) featuring Match Case (`Aa`), Regular Expressions (`.*`), live match count and navigation (`Enter` / `Shift+Enter`), automatic expansion of collapsed `<></>` blocks containing active matches, Replace, and single-undo Replace All.
+- **Top-Left Expand / Exit Icon Button:** Added an Expand / Exit Fullscreen icon right beside the top-left IDE dots in the header, synced with fullscreen state and keyboard exit (`Esc`).
+
+### Fixed
+- **Line-Arrow Toggle & `<></>` Pill Click Conflicts:**
+  - Fixed `findFoldMarksOnLine()` missing fold marks whose opening `<tag>` ended at line end, which previously left folded lines displaying downward `▾` arrows and caused duplicate marks when clicking gutter arrows.
+  - Switched from built-in `'CodeMirror-foldgutter'` to dedicated `'wcipc-foldgutter'` (`foldGutter: false`) so WordPress's native CodeMirror fold addon cannot race or interfere with clicks.
+  - Disabled `handleMouseEvents` on collapsed pill widgets and split `mousedown` suppression from `click` unfold so clicking a `<></>` pill never triggers stray cursor/selection jumps.
+  - Preserved `.wcipc-folded-line` color tint and left accent bar on Line 1 even when `.CodeMirror-activeline` is active.
+
 ## [8.2.3] - 2026-12-28
 ### Added
 - **Right-Side Code Preview Minimap:** Added a live syntax-colored `<canvas>` code overview minimap on the right side of every IDE editor with click and drag viewport scrolling, scaled document preview, and color-coded markers for collapsed `<></>` and `{ }` blocks.
