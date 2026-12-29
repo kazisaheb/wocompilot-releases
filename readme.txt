@@ -4,7 +4,7 @@ Tags: woocommerce, one-page checkout, direct checkout, funnel, upsell
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 8.3.3
+Stable tag: 8.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,12 @@ WocomPilot transforms WooCommerce into a fast, mobile-first direct checkout and 
 WocomPilot communicates with a configured license verification endpoint during manual admin license activation/checks and scheduled background WP-Cron checks (never during customer storefront page views). When verifying a license, the plugin transmits the license key, normalized site domain, and plugin/WordPress/WooCommerce/PHP version strings. When importing a funnel JSON file from another domain with image sideloading enabled, the plugin downloads the referenced product and page images from the source domain URLs listed inside that JSON file.
 
 == Changelog ==
+
+= 8.4.0 =
+* Added Dizara Order Sync API / SafeCommerce CRM Key-Pair Synchronization: WocomPilot custom checkout fields and WooCommerce product variation attributes (Size, Color, and Color Note) now sync automatically to the exact WooCommerce order meta keys read by Dizara Order Sync API (`_billing__________________`, `_billing___________________`, and `_billing_______________________________________________________`) alongside `_wcipc_custom_fields_meta` so order dashboards and CRM sync match 100%.
+* Added Per-Field CRM Key Mapping Selector & Quick-Add Presets: Added a `CRM Key` selector (`Auto-detect`, `Size`, `Color`, `Color Note`, `None`) on every Custom Field row in Offer Funnels and Single Product Direct Checkout, plus quick-add `+ Add Size Field`, `+ Add Color Field`, and `+ Add Color Note` buttons.
+* Enhanced Variable Product & Wildcard Variation Attribute Sync: Forwarded and validated selected `attribute_*` variation choices (including wildcard "Any Size / Any Color" variations) in Single Product Direct Checkout (`frontend.js` + `WCIPC_Single_Product`), extracted variation Size/Color attributes cleanly into separate CRM keys on both Classic and Store API / Block checkouts, and reflected CRM `/order-sync` write-backs inside the WooCommerce Order Dashboard.
+* Improved Incomplete Orders Capture: Updated `incomplete-orders-capture.js` and `WCIPC_Incomplete_Orders` to capture `wcipc_sp_cf_*` fields, `data-wcipc-crm-key` mappings, `color_note`, and Single Product variation changes cleanly.
 
 = 8.3.3 =
 * Fixed Shortcode Rendering in Header/Before & Footer/After Script Injectors: Added `WCIPC_Custom_Scripts::contains_shortcode()` and `WCIPC_Custom_Scripts::render_shortcodes_safely()` so WordPress `[shortcodes]` (such as sliders like `[swiftslide id="49"]`, template shortcodes, or galleries) pasted standalone or alongside HTML execute cleanly instead of printing as raw text or being miswrapped in `<script>` tags.
