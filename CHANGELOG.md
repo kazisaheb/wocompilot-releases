@@ -1,5 +1,21 @@
 # Changelog
 
+## [8.4.0] - 2026-12-29
+### Added
+- **Dizara Order Sync API / SafeCommerce CRM Key-Pair Synchronization (`WCIPC_Checkout_Customizer`):**
+  - Added automatic and explicit mapping from WocomPilot custom checkout fields and WooCommerce product variation attributes to the canonical CRM order meta keys (`_billing__________________` for `size`, `_billing___________________` for `color`, and `_billing_______________________________________________________` for `color_note`) on `woocommerce_checkout_create_order` and `woocommerce_store_api_checkout_order_processed`.
+  - Added a `CRM Key` mapping dropdown (`Auto-detect`, `Size`, `Color`, `Color Note`, `None`) to Custom Checkout Fields across Offer Funnels and Single Product Direct Checkout (`WCIPC_Admin`, `assets/js/admin.js`), defaulting to `Auto-detect` so all existing funnels and product checkouts sync immediately with zero reconfiguration.
+  - Added quick-add `+ Add Size Field`, `+ Add Color Field`, and `+ Add Color Note` buttons to Offer Funnel Custom Checkout Fields and `+ Add Color Note` to Single Product Direct Checkout.
+- **CRM Write-Back Order Dashboard Sync (`WCIPC_Checkout_Customizer::display_custom_fields_in_admin()`):**
+  - Updated the WooCommerce Order Dashboard `Additional Checkout Details` block to reflect live `_billing__________________`, `_billing___________________`, and `_billing_______________________________________________________` values when an order has been updated by the CRM via `/dizara/v1/order-sync` (`_dizara_synced_at`).
+
+### Fixed & Improved
+- **Variable Product & Wildcard ("Any...") Variation Attribute Sync (`WCIPC_Single_Product`, `assets/js/frontend.js`):**
+  - Captured selected `attribute_*` values from `form.variations_form` into `#wcipc_sp_variation_attrs` (including initial pre-selected variations and `found_variation` / `reset_data`), validated them against the parent product's allowed variation options, and synced them into `WC()->cart->add_to_cart()` so wildcard variations preserve exact Size/Color attributes in WooCommerce orders and CRM payloads.
+  - Separated variable product Size and Color line-item attributes cleanly into `_billing__________________` (`size`) and `_billing___________________` (`color`) instead of leaving `color` blank or losing both when `color_note` is present.
+- **Incomplete Orders Capture Alignment (`WCIPC_Incomplete_Orders`, `assets/js/incomplete-orders-capture.js`):**
+  - Extended capture selectors to include `#custom-direct-checkout-wrapper [name^="wcipc_sp_cf_"]`, honored `data-wcipc-crm-key`, added `billing_color_note` support (`#billing_______________________________________________________` and custom note fields), and triggered capture scheduling on `found_variation` and quantity stepper changes.
+
 ## [8.3.3] - 2026-12-28
 ### Fixed
 - **WordPress Shortcode Support in Before/After Checkout & Header/Footer Injectors:**
